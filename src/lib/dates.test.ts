@@ -4,9 +4,18 @@ import { todayIso, formatDate, daysUntil } from './dates';
 describe('todayIso', () => {
   it('returns an ISO yyyy-mm-dd string for the current date', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-08-03T15:42:00Z'));
+    vi.setSystemTime(new Date('2026-08-03T12:00:00'));
     expect(todayIso()).toBe('2026-08-03');
     vi.useRealTimers();
+  });
+
+  it('uses the local date, not the UTC one, late in the evening', () => {
+    vi.stubEnv('TZ', 'America/New_York');
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-08-04T02:00:00Z'));
+    expect(todayIso()).toBe('2026-08-03');
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
   });
 });
 
@@ -23,7 +32,7 @@ describe('formatDate', () => {
 describe('daysUntil', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-08-03T15:42:00Z'));
+    vi.setSystemTime(new Date('2026-08-03T12:00:00'));
   });
 
   afterEach(() => {

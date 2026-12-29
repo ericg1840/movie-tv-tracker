@@ -24,7 +24,7 @@ function makeTitle(overrides: Partial<Title> = {}): Title {
     status: 'watched',
     my_rating: null,
     notes: null,
-    added_at: '2026-01-01T00:00:00.000Z',
+    added_at: '2026-01-01T12:00:00',
     watched_at: null,
     watched_episodes: {},
     ...overrides,
@@ -48,7 +48,7 @@ describe('parseRuntimeMinutes', () => {
 describe('computeStats', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-08-03T00:00:00Z'));
+    vi.setSystemTime(new Date('2026-08-03T12:00:00'));
   });
 
   afterEach(() => {
@@ -80,8 +80,8 @@ describe('computeStats', () => {
 
   it('only counts watched titles with a watched_at in the current year', () => {
     const titles = [
-      makeTitle({ status: 'watched', watched_at: '2026-06-01T00:00:00.000Z' }),
-      makeTitle({ status: 'watched', watched_at: '2025-06-01T00:00:00.000Z' }),
+      makeTitle({ status: 'watched', watched_at: '2026-06-01T12:00:00' }),
+      makeTitle({ status: 'watched', watched_at: '2025-06-01T12:00:00' }),
       makeTitle({ status: 'watched', watched_at: null }),
     ];
     expect(computeStats(titles).watchedThisYearCount).toBe(1);
@@ -142,7 +142,7 @@ describe('computeStats', () => {
 });
 
 describe('computeMonthStats', () => {
-  const now = new Date('2026-08-15T00:00:00Z');
+  const now = new Date('2026-08-15T12:00:00');
 
   it('returns zeroed-out stats for an empty list', () => {
     const stats = computeMonthStats([], now);
@@ -151,10 +151,10 @@ describe('computeMonthStats', () => {
 
   it('only counts titles watched in the given month/year', () => {
     const titles = [
-      makeTitle({ status: 'watched', watched_at: '2026-08-01T00:00:00.000Z' }),
-      makeTitle({ status: 'watched', watched_at: '2026-08-31T00:00:00.000Z' }),
-      makeTitle({ status: 'watched', watched_at: '2026-07-31T00:00:00.000Z' }),
-      makeTitle({ status: 'watched', watched_at: '2025-08-15T00:00:00.000Z' }),
+      makeTitle({ status: 'watched', watched_at: '2026-08-01T12:00:00' }),
+      makeTitle({ status: 'watched', watched_at: '2026-08-31T12:00:00' }),
+      makeTitle({ status: 'watched', watched_at: '2026-07-31T12:00:00' }),
+      makeTitle({ status: 'watched', watched_at: '2025-08-15T12:00:00' }),
       makeTitle({ status: 'want_to_watch', watched_at: null }),
     ];
     expect(computeMonthStats(titles, now).watchedCount).toBe(2);
@@ -162,18 +162,18 @@ describe('computeMonthStats', () => {
 
   it('averages ratings only across rated titles watched that month', () => {
     const titles = [
-      makeTitle({ status: 'watched', watched_at: '2026-08-01T00:00:00.000Z', my_rating: 6 }),
-      makeTitle({ status: 'watched', watched_at: '2026-08-02T00:00:00.000Z', my_rating: 10 }),
-      makeTitle({ status: 'watched', watched_at: '2026-08-03T00:00:00.000Z', my_rating: null }),
-      makeTitle({ status: 'watched', watched_at: '2026-07-01T00:00:00.000Z', my_rating: 1 }),
+      makeTitle({ status: 'watched', watched_at: '2026-08-01T12:00:00', my_rating: 6 }),
+      makeTitle({ status: 'watched', watched_at: '2026-08-02T12:00:00', my_rating: 10 }),
+      makeTitle({ status: 'watched', watched_at: '2026-08-03T12:00:00', my_rating: null }),
+      makeTitle({ status: 'watched', watched_at: '2026-07-01T12:00:00', my_rating: 1 }),
     ];
     expect(computeMonthStats(titles, now).avgRating).toBe(8);
   });
 
   it('defaults to the current date when none is given', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-03-10T00:00:00Z'));
-    const titles = [makeTitle({ status: 'watched', watched_at: '2026-03-05T00:00:00.000Z' })];
+    vi.setSystemTime(new Date('2026-03-10T12:00:00'));
+    const titles = [makeTitle({ status: 'watched', watched_at: '2026-03-05T12:00:00' })];
     expect(computeMonthStats(titles).watchedCount).toBe(1);
     vi.useRealTimers();
   });

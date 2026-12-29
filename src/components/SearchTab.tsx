@@ -21,20 +21,30 @@ export function SearchTab() {
     if (q.length < 2) {
       setResults([]);
       setError(null);
+      setLoading(false);
       return;
     }
+    // Ignore a slow response for a query that has since changed.
+    let cancelled = false;
     setLoading(true);
     const handle = setTimeout(async () => {
       try {
-        setResults(await searchTitles(q, type));
+        const found = await searchTitles(q, type);
+        if (cancelled) return;
+        setResults(found);
         setError(null);
       } catch (err) {
+        if (cancelled) return;
+        setResults([]);
         setError(err instanceof Error ? err.message : 'Search failed');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }, 400);
-    return () => clearTimeout(handle);
+    return () => {
+      cancelled = true;
+      clearTimeout(handle);
+    };
   }, [query, type]);
 
   const addedIds = new Set(titles.map((t) => t.imdb_id));
@@ -43,8 +53,6 @@ export function SearchTab() {
     setAddingId(imdbId);
     try {
       await addByImdbId(imdbId);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not add title');
     } finally {
       setAddingId(null);
     }

@@ -1,5 +1,6 @@
 import type { OmdbDetail, OmdbSearchItem } from '../types';
 import { decodeEntities } from './text';
+import { localIso } from './dates';
 
 const apiKey = import.meta.env.VITE_OMDB_API_KEY;
 const BASE_URL = 'https://www.omdbapi.com/';
@@ -57,5 +58,5 @@ export function parseOmdbDate(released: string | undefined): string | null {
   if (!released || released === 'N/A') return null;
   const parsed = new Date(released);
   if (Number.isNaN(parsed.getTime())) return null;
-  return parsed.toISOString().slice(0, 10);
+  return localIso(parsed);
 }
