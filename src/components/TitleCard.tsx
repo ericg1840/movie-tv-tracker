@@ -45,7 +45,10 @@ export function TitleCard({ title }: { title: Title }) {
   function handleRemove() {
     setX(0);
     setRemoving(true);
-    window.setTimeout(() => remove(title.id), REMOVE_TRANSITION_MS);
+    window.setTimeout(async () => {
+      // Bring the card back if the delete didn't go through.
+      if (!(await remove(title.id))) setRemoving(false);
+    }, REMOVE_TRANSITION_MS);
   }
 
   // Tapping the card while a swipe panel is open closes it instead of

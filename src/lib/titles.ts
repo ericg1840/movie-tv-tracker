@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { db } from './db';
 import { getTitleDetail, parseOmdbDate } from './omdb';
 import type { NewTitle, OmdbDetail, Status, Title } from '../types';
 
@@ -29,7 +29,7 @@ export function detailToFields(detail: OmdbDetail) {
 }
 
 export async function fetchTitles(): Promise<Title[]> {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .select('*')
     .order('added_at', { ascending: false });
@@ -49,7 +49,7 @@ export async function addTitleByImdbId(imdbId: string): Promise<Title> {
     watched_episodes: {},
   };
 
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .insert(newTitle)
     .select()
@@ -66,7 +66,7 @@ export async function addTitleByImdbId(imdbId: string): Promise<Title> {
 
 export async function refreshTitleDetails(id: string, imdbId: string): Promise<Title> {
   const detail = await getTitleDetail(imdbId);
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .update(detailToFields(detail))
     .eq('id', id)
@@ -81,7 +81,7 @@ export async function updateTitleStatus(id: string, status: Status): Promise<Tit
   if (status === 'watched') patch.watched_at = new Date().toISOString();
   if (status === 'want_to_watch') patch.watched_at = null;
 
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .update(patch)
     .eq('id', id)
@@ -92,7 +92,7 @@ export async function updateTitleStatus(id: string, status: Status): Promise<Tit
 }
 
 export async function updateTitleRating(id: string, myRating: number | null): Promise<Title> {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .update({ my_rating: myRating })
     .eq('id', id)
@@ -103,7 +103,7 @@ export async function updateTitleRating(id: string, myRating: number | null): Pr
 }
 
 export async function updateTitleNotes(id: string, notes: string | null): Promise<Title> {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .update({ notes })
     .eq('id', id)
@@ -117,7 +117,7 @@ export async function updateTitleWatchedEpisodes(
   id: string,
   watchedEpisodes: Record<string, number[]>,
 ): Promise<Title> {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('titles')
     .update({ watched_episodes: watchedEpisodes })
     .eq('id', id)
@@ -128,6 +128,6 @@ export async function updateTitleWatchedEpisodes(
 }
 
 export async function removeTitle(id: string): Promise<void> {
-  const { error } = await supabase.from('titles').delete().eq('id', id);
+  const { error } = await db.from('titles').delete().eq('id', id);
   if (error) throw error;
 }

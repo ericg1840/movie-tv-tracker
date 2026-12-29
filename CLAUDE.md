@@ -1,6 +1,6 @@
 # AfterCredits
 
-Personal movie/TV tracker (formerly "Movie & TV Watchlist"). React + TypeScript + Vite + Tailwind, Supabase
+Personal movie/TV tracker (formerly "Movie & TV Watchlist"). React + TypeScript + Vite + Tailwind, Neon
 backend, deployed to GitHub Pages. Full user-facing setup is in
 [README.md](README.md) — this file is operational notes for whoever (human
 or Claude) picks this project back up.
@@ -8,7 +8,9 @@ or Claude) picks this project back up.
 ## Architecture decisions worth knowing
 
 - **No login, by design.** The `titles` table has a permissive RLS policy
-  (`to anon using (true)`) — anyone with the Supabase URL can read/write it.
+  (`to anonymous using (true)`) — anyone with the two Neon URLs can read/write
+  it. The Data API needs a token, so the client fetches an anonymous one.
+  (Moved from Supabase, whose free tier paused the project when idle.)
   This was a deliberate tradeoff for a single-user personal app, confirmed
   explicitly with the user. A multi-user/auth version was built once and
   then reverted at the user's request (see git history around "Skip

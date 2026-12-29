@@ -165,7 +165,7 @@ export function StatsTab() {
       <div className="flex flex-col gap-2 rounded-2xl border border-white/5 bg-neutral-900 p-4 shadow-sm ring-1 ring-white/[0.02] md:max-w-md">
         <h2 className="text-sm font-semibold text-neutral-100">Backup</h2>
         <p className="text-xs text-neutral-400">
-          There's no login here, so everything lives in one Supabase project. Download a copy of
+          There's no login here, so everything lives in one Neon database. Download a copy of
           your whole watchlist ({titles.length} {titles.length === 1 ? 'title' : 'titles'}) in
           case you ever need it.
         </p>

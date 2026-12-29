@@ -12,11 +12,20 @@ export function DiscoverGrid({ type }: { type?: 'movie' | 'series' }) {
   const mediaType = type === 'series' ? 'tv' : type === 'movie' ? 'movie' : undefined;
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
+    setError(null);
     getTrending(mediaType)
-      .then(setItems)
-      .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load trending'))
-      .finally(() => setLoading(false));
+      .then((r) => !cancelled && setItems(r))
+      .catch((err) => {
+        if (cancelled) return;
+        setItems([]);
+        setError(err instanceof Error ? err.message : 'Failed to load trending');
+      })
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
   }, [mediaType]);
 
   const heading =

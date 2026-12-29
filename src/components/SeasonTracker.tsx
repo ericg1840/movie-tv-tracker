@@ -57,7 +57,9 @@ function SeasonRow({ title, season }: { title: Title; season: Season }) {
     const next = !expanded;
     setExpanded(next);
     if (next && episodes === undefined) {
-      setEpisodes(await getSeasonEpisodes(title.imdb_id, season.season_number));
+      setEpisodes(
+        await getSeasonEpisodes(title.imdb_id, season.season_number).catch(() => []),
+      );
     }
   }
 
