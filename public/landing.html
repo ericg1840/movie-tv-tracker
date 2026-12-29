@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B2F3F" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>AfterCredits — track movies &amp; TV you want to watch</title>
     <style>
       :root {
-        /* Dark is the only theme, matching the app itself. */
-        color-scheme: dark;
-        --bg: #0a0a0a;
-        --panel: #18181b;
-        --panel-2: #131316;
-        --border: rgba(255, 255, 255, 0.08);
-        --border-soft: rgba(255, 255, 255, 0.05);
-        --text: #f4f4f5;
-        --text-dim: #a1a1aa;
-        /* the vibrant icon teal reads better against dark than the button shade */
-        --brand: #2dd4c4;
-        --brand-light: #6ee7db;
+        /* Light, matching the app itself. */
+        color-scheme: light;
+        --bg: #f6f6f9;
+        --panel: #ffffff;
+        --panel-2: #fbfbfd;
+        --border: rgba(0, 0, 0, 0.1);
+        --border-soft: rgba(0, 0, 0, 0.06);
+        --text: #1d1d1f;
+        --text-dim: #60606a;
+        /* darker teal so text stays readable on white */
+        --brand: #0f766e;
+        --brand-light: #0d9488;
         --accent: #ff6b6b;
       }
       * {
@@ -27,10 +27,13 @@
       }
       body {
         margin: 0;
-        background: var(--bg);
+        background:
+          linear-gradient(to bottom, transparent, var(--bg) 40rem),
+          linear-gradient(100deg, #ffdcef, #fff0d6 35%, #dcfbe7 68%, #d6ecff) top / 100% 40rem no-repeat,
+          var(--bg);
         color: var(--text);
         font-family:
-          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
@@ -72,7 +75,7 @@
         font-weight: 600;
         font-size: 15px;
         background: linear-gradient(135deg, var(--brand), var(--brand-light));
-        color: #06231f;
+        color: #ffffff;
         box-shadow: 0 8px 24px rgba(45, 212, 196, 0.25);
         transition: transform 0.15s ease;
         border: none;
@@ -356,7 +359,7 @@
         display: inline-block;
         font-size: 9px;
         font-weight: 700;
-        color: #06231f;
+        color: #ffffff;
         background: linear-gradient(135deg, var(--brand), var(--brand-light));
         padding: 4px 9px;
         border-radius: 999px;

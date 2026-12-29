@@ -9,7 +9,7 @@ function EpisodeDot({ watched }: { watched: boolean }) {
     <Icon
       name="check"
       strokeWidth={watched ? 2 : 1.5}
-      className={`h-4 w-4 shrink-0 ${watched ? 'text-brand-400' : 'text-neutral-600'}`}
+      className={`h-4 w-4 shrink-0 ${watched ? 'text-brand-700' : 'text-neutral-300'}`}
     />
   );
 }
@@ -78,14 +78,14 @@ function SeasonRow({ title, season }: { title: Title; season: Season }) {
           onClick={handleExpand}
           className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
         >
-          <span className="shrink-0 text-sm font-medium text-neutral-200">{season.name}</span>
-          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-neutral-800">
+          <span className="shrink-0 text-sm font-medium text-neutral-800">{season.name}</span>
+          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-neutral-100">
             <div
               className="h-full rounded-full bg-brand-500"
               style={{ width: `${total > 0 ? Math.min(100, (watchedSet.size / total) * 100) : 0}%` }}
             />
           </div>
-          <span className="shrink-0 text-xs text-neutral-400">
+          <span className="shrink-0 text-xs text-neutral-500">
             {watchedSet.size}/{total}
           </span>
           <span
@@ -112,7 +112,7 @@ function SeasonRow({ title, season }: { title: Title; season: Season }) {
               className="flex items-center gap-2 py-1 text-left disabled:opacity-50"
             >
               <EpisodeDot watched={watchedSet.has(ep.episode_number)} />
-              <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">
+              <span className="min-w-0 flex-1 truncate text-xs text-neutral-700">
                 E{ep.episode_number} · {ep.name}
               </span>
             </button>
@@ -139,9 +139,9 @@ export function SeasonTracker({ title }: { title: Title }) {
 
   if (seasons === undefined) {
     return (
-      <div className="flex flex-col gap-2.5 rounded-2xl border border-white/5 bg-neutral-950/40 p-3.5">
-        <div className="h-4 w-20 animate-pulse rounded bg-neutral-800" />
-        <div className="h-6 w-full animate-pulse rounded bg-neutral-800" />
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-black/5 bg-neutral-50 p-3.5">
+        <div className="h-4 w-20 animate-pulse rounded bg-neutral-100" />
+        <div className="h-6 w-full animate-pulse rounded bg-neutral-100" />
       </div>
     );
   }
@@ -149,8 +149,8 @@ export function SeasonTracker({ title }: { title: Title }) {
   if (seasons.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-1 rounded-2xl border border-white/5 bg-neutral-950/40 p-3.5">
-      <h3 className="mb-1 text-sm font-semibold text-neutral-100">Seasons</h3>
+    <div className="flex flex-col gap-1 rounded-2xl border border-black/5 bg-neutral-50 p-3.5">
+      <h3 className="mb-1 text-sm font-semibold text-neutral-900">Seasons</h3>
       {seasons.map((season) => (
         <SeasonRow key={season.season_number} title={title} season={season} />
       ))}

@@ -67,12 +67,12 @@ function App() {
   return (
     <TitlesProvider>
       <DetailProvider>
-        <div className="flex min-h-dvh flex-col bg-neutral-950">
-          <header className="sticky top-0 z-10 border-b border-white/5 bg-neutral-950/95 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur">
-            <h1 className="mx-auto flex max-w-6xl items-center text-lg font-extrabold tracking-tight text-neutral-100 2xl:max-w-[1440px]">
+        <div className="flex min-h-dvh flex-col">
+          <header className="sticky top-0 z-10 border-b border-black/5 bg-white/85 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur">
+            <h1 className="mx-auto flex max-w-6xl items-center text-lg font-extrabold tracking-tight text-neutral-900 2xl:max-w-[1440px]">
               <a href="./landing.html" className="flex items-center gap-1.5">
                 <img src="./favicon.svg" alt="" className="h-6 w-6 rounded-md" />
-                <span className="bg-gradient-to-r from-brand-400 to-brand-200 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent">
                   AfterCredits
                 </span>
               </a>

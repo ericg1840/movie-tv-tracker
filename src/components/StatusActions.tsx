@@ -19,7 +19,7 @@ function RatingPicker({ title }: { title: Title }) {
             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium transition-colors ${
               active
                 ? 'bg-brand-700 text-white'
-                : 'border border-white/10 text-neutral-300 hover:bg-neutral-800'
+                : 'border border-black/10 text-neutral-700 hover:bg-neutral-100'
             }`}
           >
             {n}
@@ -35,7 +35,7 @@ export function StatusActions({ title }: { title: Title }) {
 
   if (title.released_on && title.released_on > todayIso()) {
     return (
-      <div className="rounded-lg bg-accent-950/50 px-3 py-2 text-xs font-medium text-accent-400">
+      <div className="rounded-lg bg-accent-50 px-3 py-2 text-xs font-medium text-accent-700">
         Releases {formatDate(title.released_on)}
       </div>
     );
@@ -52,7 +52,7 @@ export function StatusActions({ title }: { title: Title }) {
         </button>
         <button
           onClick={() => setStatus(title.id, 'watched')}
-          className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-neutral-200 hover:bg-neutral-800"
+          className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100"
         >
           ✓ Mark watched
         </button>
@@ -63,7 +63,7 @@ export function StatusActions({ title }: { title: Title }) {
   if (title.status === 'watching') {
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-brand-900/40 px-2 py-1 text-xs font-medium text-brand-300">
+        <span className="rounded-full bg-brand-100 px-2 py-1 text-xs font-medium text-brand-700">
           Watching
         </span>
         <button
@@ -79,12 +79,12 @@ export function StatusActions({ title }: { title: Title }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-1">
-        <span className="text-xs text-neutral-400">My rating</span>
+        <span className="text-xs text-neutral-500">My rating</span>
         <RatingPicker title={title} />
       </div>
       <button
         onClick={() => setStatus(title.id, 'want_to_watch')}
-        className="self-start rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-neutral-200 hover:bg-neutral-800"
+        className="self-start rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100"
       >
         ↺ Rewatch
       </button>
