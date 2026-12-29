@@ -2,16 +2,18 @@ import { useState } from 'react';
 import { ListTab } from './ListTab';
 import { RecommendationsTab } from './RecommendationsTab';
 import { StatsTab } from './StatsTab';
+import { ServicesSection } from './ServicesSection';
 
-type Section = 'watched' | 'recommendations' | 'stats';
+type Section = 'watched' | 'recommendations' | 'stats' | 'services';
 
 const SECTIONS: { id: Section; label: string }[] = [
   { id: 'watched', label: 'Watched' },
   { id: 'recommendations', label: 'For You' },
   { id: 'stats', label: 'Stats' },
+  { id: 'services', label: 'Services' },
 ];
 
-export function ProfileTab() {
+export function ProfileTab({ onBrowse }: { onBrowse: () => void }) {
   const [section, setSection] = useState<Section>('watched');
 
   return (
@@ -33,7 +35,12 @@ export function ProfileTab() {
       {section === 'watched' && (
         <ListTab
           heading="Watched"
-          emptyMessage="Nothing marked as watched yet."
+          emptyState={{
+            emoji: '🍿',
+            title: 'Nothing watched yet',
+            hint: 'Mark something watched and it lands here with your rating.',
+          }}
+          onBrowse={onBrowse}
           filter={(t) => t.status === 'watched'}
           sortOptions={[
             {
@@ -51,6 +58,7 @@ export function ProfileTab() {
       )}
       {section === 'recommendations' && <RecommendationsTab />}
       {section === 'stats' && <StatsTab />}
+      {section === 'services' && <ServicesSection />}
     </div>
   );
 }

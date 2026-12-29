@@ -131,3 +131,10 @@ export async function removeTitle(id: string): Promise<void> {
   const { error } = await db.from('titles').delete().eq('id', id);
   if (error) throw error;
 }
+
+/** Puts a removed title back exactly as it was, including its id and dates. */
+export async function restoreTitle(title: Title): Promise<Title> {
+  const { data, error } = await db.from('titles').insert(title).select().single();
+  if (error) throw error;
+  return normalize(data);
+}

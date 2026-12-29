@@ -12,11 +12,13 @@ import {
   fetchTitles,
   refreshTitleDetails,
   removeTitle,
+  restoreTitle,
   updateTitleNotes,
   updateTitleRating,
   updateTitleStatus,
   updateTitleWatchedEpisodes,
 } from '../lib/titles';
+import { UndoToasts } from '../components/Toasts';
 
 interface TitlesContextValue {
   titles: Title[];
@@ -30,6 +32,11 @@ interface TitlesContextValue {
   setWatchedEpisodes: (id: string, watchedEpisodes: Record<string, number[]>) => Promise<boolean>;
   remove: (id: string) => Promise<boolean>;
   refreshDetails: (id: string) => Promise<boolean>;
+  undoRemove: (title: Title) => Promise<boolean>;
+  forgetRemoved: (id: string) => void;
+  /** Set right after something is marked watched, until dismissed. */
+  justWatchedId: string | null;
+  dismissWatched: () => void;
 }
 
 const TitlesContext = createContext<TitlesContextValue | null>(null);
@@ -86,9 +93,15 @@ export function TitlesProvider({ children }: { children: ReactNode }) {
     [attempt],
   );
 
+  const [justWatchedId, setJustWatchedId] = useState<string | null>(null);
+  const dismissWatched = useCallback(() => setJustWatchedId(null), []);
+
   const setStatus = useCallback(
     (id: string, status: Status) =>
-      attempt(async () => replace(await updateTitleStatus(id, status))),
+      attempt(async () => {
+        replace(await updateTitleStatus(id, status));
+        if (status === 'watched') setJustWatchedId(id);
+      }),
     [attempt, replace],
   );
 
@@ -110,13 +123,38 @@ export function TitlesProvider({ children }: { children: ReactNode }) {
     [attempt, replace],
   );
 
+  const [removed, setRemoved] = useState<Title[]>([]);
+  const forgetRemoved = useCallback(
+    (id: string) => setRemoved((prev) => prev.filter((t) => t.id !== id)),
+    [],
+  );
+
   const remove = useCallback(
-    (id: string) =>
-      attempt(async () => {
+    (id: string) => {
+      const title = titles.find((t) => t.id === id);
+      return attempt(async () => {
         await removeTitle(id);
         setTitles((prev) => prev.filter((t) => t.id !== id));
-      }),
-    [attempt],
+        if (title) setRemoved((prev) => [...prev, title]);
+      });
+    },
+    [titles, attempt],
+  );
+
+  const undoRemove = useCallback(
+    async (title: Title) => {
+      forgetRemoved(title.id);
+      const ok = await attempt(async () => {
+        const restored = await restoreTitle(title);
+        setTitles((prev) =>
+          [restored, ...prev].sort((a, b) => b.added_at.localeCompare(a.added_at)),
+        );
+      });
+      // Keep the offer open if it didn't save.
+      if (!ok) setRemoved((prev) => [...prev, title]);
+      return ok;
+    },
+    [attempt, forgetRemoved],
   );
 
   const refreshDetails = useCallback(
@@ -142,9 +180,14 @@ export function TitlesProvider({ children }: { children: ReactNode }) {
         setWatchedEpisodes,
         remove,
         refreshDetails,
+        undoRemove,
+        forgetRemoved,
+        justWatchedId,
+        dismissWatched,
       }}
     >
       {children}
+      <UndoToasts removed={removed} />
       {saveError && (
         <div
           role="alert"

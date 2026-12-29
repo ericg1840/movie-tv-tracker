@@ -7,10 +7,13 @@ import { SearchTab } from './components/SearchTab';
 import { ListTab } from './components/ListTab';
 import { DetailModal } from './components/DetailModal';
 import { ProfileTab } from './components/ProfileTab';
+import { UpNext } from './components/UpNext';
+import { OutNow } from './components/OutNow';
+import { Celebration } from './components/Celebration';
 import { todayIso as today } from './lib/dates';
 import type { Tab } from './lib/tabs';
 
-function TabContent({ tab }: { tab: Tab }) {
+function TabContent({ tab, onBrowse }: { tab: Tab; onBrowse: () => void }) {
   switch (tab) {
     case 'search':
       return <SearchTab />;
@@ -18,7 +21,18 @@ function TabContent({ tab }: { tab: Tab }) {
       return (
         <ListTab
           heading="Watchlist"
-          emptyMessage="Nothing here yet. Add something from Search."
+          emptyState={{
+            emoji: '🎬',
+            title: 'Your watchlist is empty',
+            hint: 'Save the next movie or show someone tells you about.',
+          }}
+          onBrowse={onBrowse}
+          highlights={
+            <>
+              <OutNow />
+              <UpNext />
+            </>
+          }
           randomPick
           filter={(t) =>
             (t.status === 'want_to_watch' || t.status === 'watching') &&
@@ -45,7 +59,12 @@ function TabContent({ tab }: { tab: Tab }) {
       return (
         <ListTab
           heading="Upcoming releases"
-          emptyMessage="No upcoming releases tracked. Search for a title that hasn't come out yet."
+          emptyState={{
+            emoji: '🗓️',
+            title: 'Nothing on the calendar',
+            hint: "Add something that isn't out yet and its countdown shows up here.",
+          }}
+          onBrowse={onBrowse}
           filter={(t) => !!t.released_on && t.released_on > today() && t.status !== 'watched'}
           sortOptions={[
             {
@@ -57,7 +76,7 @@ function TabContent({ tab }: { tab: Tab }) {
         />
       );
     case 'profile':
-      return <ProfileTab />;
+      return <ProfileTab onBrowse={onBrowse} />;
   }
 }
 
@@ -84,7 +103,7 @@ function App() {
 
             <main className="min-w-0 flex-1 pb-2">
               <div key={tab} className="animate-tab-in mx-auto max-w-lg md:max-w-none">
-                <TabContent tab={tab} />
+                <TabContent tab={tab} onBrowse={() => setTab('search')} />
               </div>
             </main>
           </div>
@@ -93,6 +112,7 @@ function App() {
         </div>
 
         <DetailModal />
+        <Celebration />
       </DetailProvider>
     </TitlesProvider>
   );

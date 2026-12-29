@@ -1,9 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { Title } from '../types';
 import { useTitles } from '../context/TitlesContext';
 import { useDetail } from '../context/DetailContext';
 import { getWatchProviders } from '../lib/tmdb';
 import { TitleCard } from './TitleCard';
+import { PosterTile } from './PosterTile';
+import { EmptyState } from './EmptyState';
+import { useStored } from '../lib/useStored';
+import { useProviders } from '../lib/useProviders';
+import { SERVICES_KEY, matchingServices } from '../lib/services';
 import { Icon } from './Icon';
 
 export interface SortOption {
@@ -15,13 +20,19 @@ const ROLL_DURATION_MS = 500;
 
 export function ListTab({
   heading,
-  emptyMessage,
+  emptyState,
+  onBrowse,
+  highlights,
   filter,
   sortOptions,
   randomPick = false,
 }: {
   heading: string;
-  emptyMessage: string;
+  emptyState: { emoji: string; title: string; hint: string };
+  /** Offers a button to go find something when the list is empty. */
+  onBrowse?: () => void;
+  /** Extra rows above the list, such as "Up next". */
+  highlights?: ReactNode;
   filter: (title: Title) => boolean;
   sortOptions: SortOption[];
   randomPick?: boolean;
@@ -35,7 +46,17 @@ export function ListTab({
   const [checkingStream, setCheckingStream] = useState(false);
   const [pickError, setPickError] = useState<string | null>(null);
 
+  const [view, setView] = useStored<'cards' | 'posters'>('aftercredits.view', 'cards');
+  const [myServices] = useStored<string[]>(SERVICES_KEY, []);
+  const [onlyMine, setOnlyMine] = useState(false);
+
   const baseItems = useMemo(() => titles.filter(filter), [titles, filter]);
+  const providers = useProviders(
+    baseItems.map((t) => t.imdb_id),
+    randomPick && myServices.length > 0,
+  );
+  const servicesFor = (t: Title) => matchingServices(providers[t.imdb_id]?.data, myServices);
+  const checkingServices = onlyMine && baseItems.some((t) => !providers[t.imdb_id]);
 
   const genres = useMemo(
     () =>
@@ -54,9 +75,11 @@ export function ListTab({
       .sort(sortOptions[sortIndex]?.fn);
   }, [baseItems, typeFilter, genreFilter, sortIndex, sortOptions]);
 
+  const shown = onlyMine ? items.filter((t) => servicesFor(t).length > 0) : items;
+
   async function handlePick() {
     if (rolling || checkingStream) return;
-    const movieCandidates = items.filter((t) => t.media_type === 'movie');
+    const movieCandidates = shown.filter((t) => t.media_type === 'movie');
     if (movieCandidates.length === 0) {
       setPickError('No movies to pick from — add some, or clear your filters.');
       return;
@@ -71,7 +94,13 @@ export function ListTab({
           providers: await getWatchProviders(t.imdb_id).catch(() => null),
         })),
       );
-      const streamable = results.filter((r) => (r.providers?.flatrate?.length ?? 0) > 0).map((r) => r.title);
+      const streamable = results
+        .filter((r) =>
+          myServices.length > 0
+            ? matchingServices(r.providers, myServices).length > 0
+            : (r.providers?.flatrate?.length ?? 0) > 0,
+        )
+        .map((r) => r.title);
 
       if (streamable.length === 0) {
         setPickError("None of your movies are available to stream right now.");
@@ -98,7 +127,7 @@ export function ListTab({
           {randomPick && (
             <button
               onClick={handlePick}
-              disabled={rolling || checkingStream || items.length === 0}
+              disabled={rolling || checkingStream || shown.length === 0}
               aria-label="Pick a movie I can stream right now"
               title="Pick a movie I can stream right now"
               className="flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-default disabled:opacity-40"
@@ -108,6 +137,14 @@ export function ListTab({
             </button>
           )}
           <button
+            onClick={() => setView(view === 'cards' ? 'posters' : 'cards')}
+            aria-label={view === 'cards' ? 'Show as posters' : 'Show as cards'}
+            title={view === 'cards' ? 'Show as posters' : 'Show as cards'}
+            className="text-neutral-500 hover:text-brand-700"
+          >
+            <Icon name={view === 'cards' ? 'grid' : 'rows'} className="h-5 w-5" />
+          </button>
+          <button
             onClick={() => refresh()}
             aria-label="Refresh"
             className="text-neutral-500 hover:text-brand-700"
@@ -116,6 +153,8 @@ export function ListTab({
           </button>
         </div>
       </div>
+
+      {highlights}
 
       {pickError && <p className="text-xs text-accent-700">{pickError}</p>}
 
@@ -155,6 +194,18 @@ export function ListTab({
             ))}
           </div>
 
+          {randomPick && myServices.length > 0 && (
+            <button
+              onClick={() => setOnlyMine(!onlyMine)}
+              aria-pressed={onlyMine}
+              className={`rounded-full px-3 py-1.5 font-medium ${
+                onlyMine ? 'bg-brand-700 text-white' : 'bg-neutral-100 text-neutral-700'
+              }`}
+            >
+              On my services
+            </button>
+          )}
+
           {genres.length > 1 && (
             <select
               value={genreFilter}
@@ -174,18 +225,31 @@ export function ListTab({
 
       {loading && titles.length === 0 && <p className="text-sm text-neutral-500">Loading...</p>}
       {error && <p className="text-sm text-red-500">{error}</p>}
-      {!loading && baseItems.length === 0 && (
-        <p className="text-sm text-neutral-500">{emptyMessage}</p>
+      {!loading && !error && baseItems.length === 0 && (
+        <EmptyState
+          {...emptyState}
+          action={onBrowse && { label: 'Find something to watch', run: onBrowse }}
+        />
       )}
-      {!loading && baseItems.length > 0 && items.length === 0 && (
-        <p className="text-sm text-neutral-500">Nothing matches those filters.</p>
+      {!loading && baseItems.length > 0 && shown.length === 0 && (
+        <p className="text-sm text-neutral-500">
+          {checkingServices ? 'Checking your services…' : 'Nothing matches those filters.'}
+        </p>
       )}
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        {items.map((title) => (
-          <TitleCard key={title.id} title={title} />
-        ))}
-      </div>
+      {view === 'posters' ? (
+        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7">
+          {shown.map((title) => (
+            <PosterTile key={title.id} title={title} />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          {shown.map((title) => (
+            <TitleCard key={title.id} title={title} services={servicesFor(title)} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
