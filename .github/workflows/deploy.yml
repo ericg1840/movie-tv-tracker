@@ -29,18 +29,12 @@ jobs:
 
       - run: npm test
 
-      # Without these the build still succeeds but the site is a blank page, so
-      # stop here and leave the current deployment in place.
-      - name: Check database settings
-        run: test -n "$VITE_NEON_AUTH_URL" && test -n "$VITE_NEON_DATA_API_URL"
-        env:
-          VITE_NEON_AUTH_URL: ${{ secrets.VITE_NEON_AUTH_URL }}
-          VITE_NEON_DATA_API_URL: ${{ secrets.VITE_NEON_DATA_API_URL }}
-
       - run: npm run build
         env:
-          VITE_NEON_AUTH_URL: ${{ secrets.VITE_NEON_AUTH_URL }}
-          VITE_NEON_DATA_API_URL: ${{ secrets.VITE_NEON_DATA_API_URL }}
+          # The Neon addresses aren't passwords (they ship in the built site).
+          # The fallbacks are temporary: a repository secret overrides them.
+          VITE_NEON_AUTH_URL: ${{ secrets.VITE_NEON_AUTH_URL || 'https://ep-royal-fire-boyh553g.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth' }}
+          VITE_NEON_DATA_API_URL: ${{ secrets.VITE_NEON_DATA_API_URL || 'https://ep-royal-fire-boyh553g.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1' }}
           VITE_OMDB_API_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
           VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
 
