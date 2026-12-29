@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { OmdbDetail } from '../types';
 
-vi.mock('./supabase', () => ({
-  supabase: { from: vi.fn() },
+vi.mock('./db', () => ({
+  db: { from: vi.fn() },
 }));
 
 vi.mock('./omdb', async (importOriginal) => {
@@ -10,7 +10,7 @@ vi.mock('./omdb', async (importOriginal) => {
   return { ...actual, getTitleDetail: vi.fn() };
 });
 
-import { supabase } from './supabase';
+import { db } from './db';
 import { getTitleDetail } from './omdb';
 import {
   fetchTitles,
@@ -20,7 +20,7 @@ import {
   removeTitle,
 } from './titles';
 
-// Mimics supabase-js's query builder: every chain method returns the same
+// Mimics the client's query builder: every chain method returns the same
 // object, and it resolves to `result` whether awaited directly (e.g. after
 // .eq() for a delete) or after a terminal .single().
 function mockQueryBuilder(result: { data?: unknown; error?: unknown }) {
@@ -33,7 +33,7 @@ function mockQueryBuilder(result: { data?: unknown; error?: unknown }) {
   return builder;
 }
 
-const fromMock = vi.mocked(supabase.from);
+const fromMock = vi.mocked(db.from);
 const getTitleDetailMock = vi.mocked(getTitleDetail);
 
 beforeEach(() => {
@@ -52,7 +52,7 @@ describe('fetchTitles', () => {
     expect(await fetchTitles()).toEqual([]);
   });
 
-  it('throws the supabase error', async () => {
+  it('throws the database error', async () => {
     fromMock.mockReturnValue(mockQueryBuilder({ data: null, error: new Error('boom') }) as never);
     await expect(fetchTitles()).rejects.toThrow('boom');
   });
@@ -139,7 +139,7 @@ describe('updateTitleStatus', () => {
 });
 
 describe('updateTitleRating', () => {
-  it('propagates supabase errors', async () => {
+  it('propagates database errors', async () => {
     fromMock.mockReturnValue(mockQueryBuilder({ data: null, error: new Error('nope') }) as never);
     await expect(updateTitleRating('1', 8)).rejects.toThrow('nope');
   });

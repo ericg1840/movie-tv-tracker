@@ -1,5 +1,5 @@
--- Run this once in the Supabase SQL editor (Project -> SQL Editor -> New query)
--- for your project to create the table this app uses.
+-- Run once in the Neon SQL Editor, after enabling Auth and the Data API
+-- (which creates the `anonymous` role used below).
 
 create table if not exists public.titles (
   id uuid primary key default gen_random_uuid(),
@@ -30,16 +30,16 @@ create index if not exists titles_released_on_idx on public.titles (released_on)
 
 alter table public.titles enable row level security;
 
--- This app has no login (single-user, personal use) and calls Supabase
--- directly from the browser with the public anon key, so the anon role
--- needs full access to this table. Do not put anything sensitive in it,
--- and be aware the anon key + these permissions mean anyone who finds
--- your Supabase URL could read/write this table.
-drop policy if exists "anon full access" on public.titles;
-create policy "anon full access"
+-- This app has no login (single-user, personal use), so the anonymous role
+-- needs full access to this one table. Anyone who finds the two Neon URLs in
+-- the site's JavaScript could read or write it: don't store anything sensitive.
+drop policy if exists "anonymous full access" on public.titles;
+create policy "anonymous full access"
   on public.titles
   for all
-  to anon
+  to anonymous
   using (true)
   with check (true);
 
+grant usage on schema public to anonymous;
+grant select, insert, update, delete on public.titles to anonymous;

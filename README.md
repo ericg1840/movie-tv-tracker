@@ -4,25 +4,27 @@ A mobile-friendly personal tracker for movies/shows you want to watch, are
 watching, or have watched — plus a view for upcoming releases you're
 looking forward to. Titles are pulled in from [OMDb](https://www.omdbapi.com/),
 streaming availability from [TMDB](https://www.themoviedb.org/)/JustWatch,
-and everything is stored in [Supabase](https://supabase.com/). No login:
+and everything is stored in [Neon](https://neon.com/). No login:
 it's just for you.
 
 Built with React + TypeScript + Vite + Tailwind CSS, and deployed to GitHub
 Pages via GitHub Actions.
 
-## 1. Create a Supabase project
+## 1. Create a Neon project
 
-1. Go to [supabase.com](https://supabase.com/) and create a free project.
-2. In the dashboard, open **SQL Editor -> New query**, paste in the contents
-   of [`supabase/schema.sql`](supabase/schema.sql), and run it. This creates
-   the `titles` table.
-3. Go to **Project Settings -> API** and copy the **Project URL** and the
-   **anon public** key — you'll need both below.
+1. Create a free project at [neon.com](https://neon.com/).
+2. Enable **Auth**, then the **Data API** using Neon Auth as its provider.
+   Leave the default grants to signed-in users switched off.
+3. In the **SQL Editor**, run [`db/schema.sql`](db/schema.sql). This creates
+   the `titles` table and lets anonymous visitors use it.
+4. In the Auth settings, add your site's address (for example
+   `https://<user>.github.io`) as a trusted domain, and turn off sign-ups.
+5. Copy the **Auth URL** and the **Data API URL** — you'll need both below.
 
-> This app has no login and talks to Supabase directly from the browser
-> using the public anon key, so don't put anything sensitive in it. Anyone
-> who discovers your Supabase URL could read/write your watchlist — that's
-> the tradeoff for keeping this a simple, single-user, backend-free app.
+> This app has no login and talks to Neon directly from the browser, so don't
+> put anything sensitive in it. Anyone who finds those two URLs could
+> read/write your watchlist — that's the tradeoff for keeping this a simple,
+> single-user, backend-free app.
 
 ## 2. Get an OMDb API key
 
@@ -42,7 +44,7 @@ free account at [themoviedb.org](https://www.themoviedb.org), then go to
 cp .env.example .env
 ```
 
-Fill in `.env` with your Supabase URL/anon key, OMDb API key, and TMDB API key.
+Fill in `.env` with your Neon Auth and Data API URLs, OMDb API key, and TMDB API key.
 
 ## 5. Run locally
 
@@ -62,8 +64,8 @@ your phone (same Wi-Fi network).
    **GitHub Actions**.
 3. Go to **Settings -> Secrets and variables -> Actions** and add four
    repository secrets:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_NEON_AUTH_URL`
+   - `VITE_NEON_DATA_API_URL`
    - `VITE_OMDB_API_KEY`
    - `VITE_TMDB_API_KEY`
 4. Push to `main` (or run the "Deploy to GitHub Pages" workflow manually
@@ -81,7 +83,7 @@ a quick, app-like way to add titles on the go.
 
 ## How it works
 
-- **Add**: search OMDb by title, tap **Add** to save it to Supabase with
+- **Add**: search OMDb by title, tap **Add** to save it to Neon with
   status `want_to_watch`.
 - **Watchlist**: everything you want to watch or are currently watching,
   for titles that have already been released.
@@ -98,10 +100,10 @@ a quick, app-like way to add titles on the go.
 src/
   lib/omdb.ts        OMDb API calls
   lib/tmdb.ts          TMDB watch-providers lookup
-  lib/supabase.ts     Supabase client
-  lib/titles.ts        Supabase reads/writes for the titles table
+  lib/db.ts            Neon client
+  lib/titles.ts        Neon reads/writes for the titles table
   context/TitlesContext.tsx  shared app state
   components/          UI (search, lists, cards, bottom nav)
-supabase/schema.sql    run once in the Supabase SQL editor
+db/schema.sql          run once in the Neon SQL editor
 .github/workflows/deploy.yml  GitHub Pages deploy
 ```

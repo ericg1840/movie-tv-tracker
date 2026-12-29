@@ -29,10 +29,18 @@ jobs:
 
       - run: npm test
 
+      # Without these the build still succeeds but the site is a blank page, so
+      # stop here and leave the current deployment in place.
+      - name: Check database settings
+        run: test -n "$VITE_NEON_AUTH_URL" && test -n "$VITE_NEON_DATA_API_URL"
+        env:
+          VITE_NEON_AUTH_URL: ${{ secrets.VITE_NEON_AUTH_URL }}
+          VITE_NEON_DATA_API_URL: ${{ secrets.VITE_NEON_DATA_API_URL }}
+
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_NEON_AUTH_URL: ${{ secrets.VITE_NEON_AUTH_URL }}
+          VITE_NEON_DATA_API_URL: ${{ secrets.VITE_NEON_DATA_API_URL }}
           VITE_OMDB_API_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
           VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
 

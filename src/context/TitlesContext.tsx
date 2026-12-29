@@ -66,7 +66,7 @@ export function TitlesProvider({ children }: { children: ReactNode }) {
       await action();
       return true;
     } catch (err) {
-      // Supabase errors are plain objects with a message, not Error instances.
+      // Database errors are plain objects with a message, not Error instances.
       const message = (err as { message?: string } | null)?.message;
       setSaveError(`Couldn't save that change${message ? `: ${message}` : '.'}`);
       return false;
