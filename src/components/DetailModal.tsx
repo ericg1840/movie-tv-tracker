@@ -27,8 +27,8 @@ function Field({ label, value }: { label: string; value: string | null | undefin
   if (!value || value === 'N/A') return null;
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-xs font-semibold text-neutral-400">{label}</span>
-      <span className="text-sm text-neutral-200">
+      <span className="text-xs font-semibold text-neutral-500">{label}</span>
+      <span className="text-sm text-neutral-800">
         {decodeEntities(value)}
       </span>
     </div>
@@ -46,7 +46,7 @@ function GenreTags({ value }: { value: string | null | undefined }) {
       {genres.map((g) => (
         <span
           key={g}
-          className="rounded-full bg-brand-950/50 px-2.5 py-1 text-xs font-medium text-brand-300"
+          className="rounded-full bg-brand-100 px-2.5 py-1 text-xs font-medium text-brand-700"
         >
           {g}
         </span>
@@ -64,12 +64,12 @@ function ExpandablePlot({ text: rawText }: { text: string }) {
   const shown = expanded || !isLong ? text : text.slice(0, PLOT_PREVIEW_LENGTH).trimEnd() + '…';
 
   return (
-    <p className="text-sm text-neutral-300">
+    <p className="text-sm text-neutral-700">
       {shown}{' '}
       {isLong && (
         <button
           onClick={() => setExpanded((e) => !e)}
-          className="font-medium text-brand-400 hover:underline"
+          className="font-medium text-brand-700 hover:underline"
         >
           {expanded ? 'Show less' : 'Show more'}
         </button>
@@ -105,7 +105,7 @@ function CastRow({
     return (
       <div className="flex gap-3 overflow-x-auto pb-1">
         {Array.from({ length: 5 }, (_, i) => (
-          <div key={i} className="h-16 w-16 shrink-0 animate-pulse rounded-full bg-neutral-800" />
+          <div key={i} className="h-16 w-16 shrink-0 animate-pulse rounded-full bg-neutral-100" />
         ))}
       </div>
     );
@@ -127,7 +127,7 @@ function CastRow({
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-semibold text-neutral-100">Cast &amp; crew</h3>
+      <h3 className="text-sm font-semibold text-neutral-900">Cast &amp; crew</h3>
       <div className="flex gap-3 overflow-x-auto pb-1">
         {people.map(({ person, role }) => (
           <button
@@ -135,7 +135,7 @@ function CastRow({
             onClick={() => openPerson(person)}
             className="flex w-16 shrink-0 flex-col items-center gap-1 text-center"
           >
-            <div className="h-16 w-16 overflow-hidden rounded-full bg-neutral-800">
+            <div className="h-16 w-16 overflow-hidden rounded-full bg-neutral-100">
               {person.profile_path ? (
                 <img
                   src={profileUrl(person.profile_path)}
@@ -149,7 +149,7 @@ function CastRow({
                 </div>
               )}
             </div>
-            <span className="w-full truncate text-[11px] font-medium text-neutral-300">
+            <span className="w-full truncate text-[11px] font-medium text-neutral-700">
               {person.name}
             </span>
             {role && <span className="text-[10px] text-neutral-500">{role}</span>}
@@ -179,10 +179,10 @@ function NotesField({ title }: { title: Title }) {
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-neutral-400">
+        <label className="text-xs font-semibold text-neutral-500">
           Notes
         </label>
-        {saving && <span className="text-xs text-neutral-400">Saving…</span>}
+        {saving && <span className="text-xs text-neutral-500">Saving…</span>}
       </div>
       <textarea
         value={value}
@@ -190,7 +190,7 @@ function NotesField({ title }: { title: Title }) {
         onBlur={handleBlur}
         placeholder="Why you want to watch it, where you left off…"
         rows={3}
-        className="w-full resize-none rounded-2xl border border-white/5 bg-neutral-950/40 px-3 py-2 text-sm text-neutral-100 shadow-sm outline-none ring-1 ring-white/[0.02] focus:border-brand-400"
+        className="w-full resize-none rounded-2xl border border-black/5 bg-neutral-50 px-3 py-2 text-sm text-neutral-900 shadow-sm outline-none ring-1 ring-black/[0.02] focus:border-brand-400"
       />
     </div>
   );
@@ -238,7 +238,7 @@ function SimilarTitles({ imdbId }: { imdbId: string }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-semibold text-neutral-100">
+      <h3 className="text-sm font-semibold text-neutral-900">
         More like this
       </h3>
       <div className="group/scroll relative -mx-4">
@@ -249,7 +249,7 @@ function SimilarTitles({ imdbId }: { imdbId: string }) {
               onClick={() => openDiscover(item)}
               className="flex w-20 min-w-0 shrink-0 flex-col gap-1 text-left"
             >
-              <div className="aspect-[2/3] w-full overflow-hidden rounded-lg bg-neutral-800 shadow-sm">
+              <div className="aspect-[2/3] w-full overflow-hidden rounded-lg bg-neutral-100 shadow-sm">
                 {item.poster_path ? (
                   <img
                     src={posterUrl(item.poster_path)}
@@ -258,12 +258,12 @@ function SimilarTitles({ imdbId }: { imdbId: string }) {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-neutral-400">
+                  <div className="flex h-full w-full items-center justify-center text-neutral-500">
                     <Icon name="film" className="h-5 w-5" />
                   </div>
                 )}
               </div>
-              <p className="w-full min-w-0 truncate text-[11px] font-medium text-neutral-300">
+              <p className="w-full min-w-0 truncate text-[11px] font-medium text-neutral-700">
                 {item.title}
               </p>
             </button>
@@ -373,7 +373,7 @@ function ModalShell({
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className={`relative flex max-h-[88dvh] w-full max-w-lg flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-neutral-900 transition-all duration-200 ease-out sm:rounded-3xl md:h-[85dvh] md:max-h-[85dvh] md:max-w-4xl md:flex-row md:overflow-hidden lg:max-w-5xl ${
+        className={`relative flex max-h-[88dvh] w-full max-w-lg flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-white transition-all duration-200 ease-out sm:rounded-3xl md:h-[85dvh] md:max-h-[85dvh] md:max-w-4xl md:flex-row md:overflow-hidden lg:max-w-5xl ${
           visible
             ? 'translate-y-0 opacity-100 sm:scale-100'
             : 'translate-y-6 opacity-0 sm:translate-y-0 sm:scale-95'
@@ -404,26 +404,26 @@ function ModalShell({
               alt=""
               className="h-full w-full scale-125 object-cover opacity-45 blur-2xl"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-900/60 to-neutral-900" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/60 to-white" />
           </div>
         )}
 
         <div className="relative h-40 shrink-0 md:hidden">
           <div className="absolute inset-x-4 bottom-3 flex items-end gap-3">
-            <div className="h-28 w-20 shrink-0 overflow-hidden rounded-xl bg-neutral-800 shadow-lg ring-2 ring-neutral-900">
+            <div className="h-28 w-20 shrink-0 overflow-hidden rounded-xl bg-neutral-100 shadow-lg ring-2 ring-white">
               {poster ? (
                 <img src={poster} alt={title} className="h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-neutral-400">
+                <div className="flex h-full w-full items-center justify-center text-neutral-500">
                   <Icon name="film" className="h-8 w-8" />
                 </div>
               )}
             </div>
             <div className="flex min-w-0 flex-col gap-0.5 pb-1">
-              <h2 className="truncate text-xl font-bold leading-tight text-neutral-100">
+              <h2 className="truncate text-xl font-bold leading-tight text-neutral-900">
                 {title}
               </h2>
-              <p className="text-xs font-medium text-neutral-400">
+              <p className="text-xs font-medium text-neutral-500">
                 {badges}
               </p>
             </div>
@@ -437,7 +437,7 @@ function ModalShell({
          * the poster fills the column (same trick the mobile wash uses),
          * with the full uncropped poster centered on top of it.
          */}
-        <div className="relative hidden shrink-0 overflow-hidden bg-neutral-950 md:block md:h-full md:w-72 lg:w-80">
+        <div className="relative hidden shrink-0 overflow-hidden bg-neutral-100 md:block md:h-full md:w-72 lg:w-80">
           {poster ? (
             <>
               <img
@@ -446,7 +446,7 @@ function ModalShell({
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full scale-125 object-cover opacity-40 blur-2xl"
               />
-              <div className="absolute inset-0 bg-neutral-950/30" />
+              <div className="absolute inset-0 bg-white/30" />
               <div className="relative flex h-full w-full min-w-0 items-center justify-center p-6">
                 <img
                   src={poster}
@@ -456,16 +456,16 @@ function ModalShell({
               </div>
             </>
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-neutral-400">
+            <div className="flex h-full w-full items-center justify-center text-neutral-500">
               <Icon name="film" className="h-10 w-10" />
             </div>
           )}
         </div>
 
         <div className="relative flex min-w-0 flex-1 flex-col md:h-full md:overflow-y-auto">
-          <div className="hidden shrink-0 border-b border-white/5 bg-neutral-900/95 px-6 pb-4 pt-6 md:block">
-            <h2 className="text-2xl font-bold leading-tight text-neutral-100">{title}</h2>
-            <p className="mt-1 text-sm font-medium text-neutral-400">{badges}</p>
+          <div className="hidden shrink-0 border-b border-black/5 bg-white/95 px-6 pb-4 pt-6 md:block">
+            <h2 className="text-2xl font-bold leading-tight text-neutral-900">{title}</h2>
+            <p className="mt-1 text-sm font-medium text-neutral-500">{badges}</p>
           </div>
           <div className="relative flex flex-col gap-2.5 p-4 md:p-6">{children}</div>
         </div>
@@ -523,7 +523,7 @@ function StoredDetail({ title }: { title: Title }) {
               setRefreshing(false);
             }
           }}
-          className="self-start text-xs font-medium text-brand-400 hover:underline disabled:opacity-50"
+          className="self-start text-xs font-medium text-brand-700 hover:underline disabled:opacity-50"
         >
           {refreshing ? 'Loading details…' : 'Load director & cast'}
         </button>
@@ -611,7 +611,7 @@ function SearchDetail({ imdbId }: { imdbId: string }) {
             setAdding(false);
           }
         }}
-        className="mt-2 self-start rounded-full bg-brand-700 px-4 py-1.5 text-xs font-medium text-white disabled:bg-neutral-700 disabled:text-neutral-500"
+        className="mt-2 self-start rounded-full bg-brand-700 px-4 py-1.5 text-xs font-medium text-white disabled:bg-neutral-200 disabled:text-neutral-500"
       >
         {added ? 'Added ✓' : adding ? 'Adding…' : 'Add to Watchlist'}
       </button>
@@ -688,7 +688,7 @@ function PersonDetail({ person }: { person: Person }) {
       onClose={close}
     >
       <div className="flex flex-col gap-2.5">
-        <h3 className="text-sm font-semibold text-neutral-100">Appears in</h3>
+        <h3 className="text-sm font-semibold text-neutral-900">Appears in</h3>
         {items === undefined && <p className="text-sm text-neutral-500">Loading…</p>}
         {items && items.length === 0 && (
           <p className="text-sm text-neutral-500">Nothing else found.</p>

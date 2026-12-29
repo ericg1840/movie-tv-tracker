@@ -37,7 +37,7 @@ export function DiscoverGrid({ type }: { type?: 'movie' | 'series' }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-sm font-semibold text-neutral-100">{heading}</h2>
+      <h2 className="text-sm font-semibold text-neutral-900">{heading}</h2>
 
       {loading && <p className="text-sm text-neutral-500">Loading…</p>}
       {error && <p className="text-sm text-red-500">{error}</p>}
@@ -50,7 +50,7 @@ export function DiscoverGrid({ type }: { type?: 'movie' | 'series' }) {
             aria-label={`View details for ${item.title}`}
             className="group flex min-w-0 flex-col gap-1 text-left"
           >
-            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-neutral-800 shadow-sm ring-1 ring-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-brand-900/40 group-hover:ring-brand-500/40">
+            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-neutral-100 shadow-sm ring-1 ring-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-brand-500/30 group-hover:ring-brand-500/40">
               {item.poster_path ? (
                 <img
                   src={posterUrl(item.poster_path)}
@@ -59,7 +59,7 @@ export function DiscoverGrid({ type }: { type?: 'movie' | 'series' }) {
                   loading="lazy"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-neutral-400">
+                <div className="flex h-full w-full items-center justify-center text-neutral-500">
                   <Icon name="film" className="h-7 w-7" />
                 </div>
               )}
@@ -71,10 +71,10 @@ export function DiscoverGrid({ type }: { type?: 'movie' | 'series' }) {
               </div>
             </div>
             <div className="flex min-w-0 flex-col">
-              <p className="w-full min-w-0 truncate text-xs font-medium text-neutral-100">
+              <p className="w-full min-w-0 truncate text-xs font-medium text-neutral-900">
                 {item.title}
               </p>
-              <p className="text-[11px] leading-tight text-neutral-400">
+              <p className="text-[11px] leading-tight text-neutral-500">
                 {item.year ?? '—'} · {item.media_type === 'tv' ? 'TV' : 'Movie'}
                 {item.rating != null && <> · ⭐ {item.rating}</>}
               </p>

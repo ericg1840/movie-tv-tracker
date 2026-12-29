@@ -22,7 +22,7 @@ export function ProfileTab() {
             key={id}
             onClick={() => setSection(id)}
             className={`rounded-full px-3 py-1.5 font-medium ${
-              section === id ? 'bg-brand-700 text-white' : 'bg-neutral-800 text-neutral-300'
+              section === id ? 'bg-brand-700 text-white' : 'bg-neutral-100 text-neutral-700'
             }`}
           >
             {label}

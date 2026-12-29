@@ -64,7 +64,7 @@ export function PosterRow({
           aria-label={`View details for ${item.title}`}
           className="group flex w-28 min-w-0 shrink-0 flex-col gap-1.5 text-left"
         >
-          <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-neutral-800 shadow-sm ring-1 ring-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-brand-900/40 group-hover:ring-brand-500/40">
+          <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-neutral-100 shadow-sm ring-1 ring-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-brand-500/30 group-hover:ring-brand-500/40">
             {item.poster_path ? (
               <img
                 src={posterUrl(item.poster_path)}
@@ -73,7 +73,7 @@ export function PosterRow({
                 loading="lazy"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-neutral-400">
+              <div className="flex h-full w-full items-center justify-center text-neutral-500">
                 <Icon name="film" className="h-6 w-6" />
               </div>
             )}
@@ -85,10 +85,10 @@ export function PosterRow({
             </div>
           </div>
           <div className="flex min-w-0 flex-col">
-            <p className="w-full min-w-0 truncate text-xs font-medium text-neutral-200">
+            <p className="w-full min-w-0 truncate text-xs font-medium text-neutral-800">
               {item.title}
             </p>
-            <p className="text-[11px] leading-tight text-neutral-400">
+            <p className="text-[11px] leading-tight text-neutral-500">
               {item.year ?? '—'} · {item.media_type === 'tv' ? 'TV' : 'Movie'}
               {item.rating != null && <> · ⭐ {item.rating}</>}
             </p>
@@ -177,8 +177,8 @@ export function RecommendationsTab() {
   return (
     <div className="flex flex-col gap-5 p-4">
       <div>
-        <h1 className="text-lg font-semibold text-neutral-100">For You</h1>
-        <p className="mt-0.5 text-sm text-neutral-400">
+        <h1 className="text-lg font-semibold text-neutral-900">For You</h1>
+        <p className="mt-0.5 text-sm text-neutral-500">
           {seeds.length > 0
             ? 'Recommendations based on your watchlist and what you’ve watched.'
             : 'Trending picks — add something to your watchlist to get recommendations tailored to you.'}
@@ -195,7 +195,7 @@ export function RecommendationsTab() {
           )}
           {trending && trending.length > 0 && (
             <div className="flex flex-col gap-2.5">
-              <h2 className="text-sm font-semibold text-neutral-100">Trending this week</h2>
+              <h2 className="text-sm font-semibold text-neutral-900">Trending this week</h2>
               <PosterRow items={trending} onSelect={handleSelect} />
             </div>
           )}
@@ -213,9 +213,9 @@ export function RecommendationsTab() {
           {rows &&
             rows.map(({ seed, items }) => (
               <div key={seed.id} className="flex flex-col gap-2.5">
-                <h2 className="text-sm font-semibold text-neutral-100">
+                <h2 className="text-sm font-semibold text-neutral-900">
                   {seed.status === 'watched' ? 'Because you watched' : 'Because you want to watch'}{' '}
-                  <span className="text-brand-300">{decodeEntities(seed.title)}</span>
+                  <span className="text-brand-700">{decodeEntities(seed.title)}</span>
                 </h2>
                 <PosterRow items={items} onSelect={handleSelect} />
               </div>
@@ -224,8 +224,8 @@ export function RecommendationsTab() {
           {personRows &&
             personRows.map(({ person, items }) => (
               <div key={person.id} className="flex flex-col gap-2.5">
-                <h2 className="text-sm font-semibold text-neutral-100">
-                  Because you loved <span className="text-brand-300">{person.name}</span>
+                <h2 className="text-sm font-semibold text-neutral-900">
+                  Because you loved <span className="text-brand-700">{person.name}</span>
                 </h2>
                 <PosterRow items={items} onSelect={handleSelect} />
               </div>

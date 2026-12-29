@@ -123,7 +123,9 @@ export function TitleCard({ title }: { title: Title }) {
 
   return (
     <div className="relative overflow-hidden rounded-2xl">
-      <div className="absolute inset-y-0 left-0 w-24">
+      <div
+        className={`absolute inset-y-0 left-0 w-24 transition-[visibility] duration-150 ${dragX > 0 ? '' : 'invisible'}`}
+      >
         {primaryAction && (
           <button
             onClick={() => {
@@ -136,7 +138,9 @@ export function TitleCard({ title }: { title: Title }) {
           </button>
         )}
       </div>
-      <div className="absolute inset-y-0 right-0 w-24">
+      <div
+        className={`absolute inset-y-0 right-0 w-24 transition-[visibility] duration-150 ${dragX < 0 ? '' : 'invisible'}`}
+      >
         <button
           onClick={handleRemove}
           className="flex h-full w-full flex-col items-center justify-center gap-1 bg-accent-600 px-1 text-center text-[11px] font-medium leading-tight text-white"
@@ -148,14 +152,14 @@ export function TitleCard({ title }: { title: Title }) {
       <div
         ref={containerRef}
         style={{ transform: `translateX(${dragX}px)`, touchAction: 'pan-y' }}
-        className={`relative z-10 flex h-full gap-3.5 rounded-2xl border border-white/5 bg-neutral-900 p-3 shadow-sm ring-1 ring-white/[0.02] ${
+        className={`relative z-10 flex h-full gap-3.5 rounded-2xl border border-black/5 bg-white p-3 shadow-sm ring-1 ring-black/[0.02] ${
           dragging ? '' : 'transition-transform duration-150 ease-out'
         } ${removing ? 'scale-95 opacity-0 transition-all duration-150 ease-out' : 'scale-100 opacity-100'}`}
       >
         <button
           onClick={handleOpen}
           aria-label={`View details for ${displayTitle}`}
-          className="group relative aspect-[2/3] h-32 shrink-0 overflow-hidden rounded-xl bg-neutral-800 shadow-sm ring-1 ring-transparent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-900/40 hover:ring-brand-500/40"
+          className="group relative aspect-[2/3] h-32 shrink-0 overflow-hidden rounded-xl bg-neutral-100 shadow-sm ring-1 ring-transparent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/30 hover:ring-brand-500/40"
         >
           {title.poster_url ? (
             <img
@@ -165,7 +169,7 @@ export function TitleCard({ title }: { title: Title }) {
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-neutral-400">
+            <div className="flex h-full w-full items-center justify-center text-neutral-500">
               <Icon name="film" className="h-7 w-7" />
             </div>
           )}
@@ -191,25 +195,25 @@ export function TitleCard({ title }: { title: Title }) {
           <div className="flex items-start justify-between gap-2">
             <button
               onClick={handleOpen}
-              className="min-w-0 truncate text-left text-[15px] font-semibold leading-snug text-neutral-100"
+              className="min-w-0 truncate text-left text-[15px] font-semibold leading-snug text-neutral-900"
             >
               {displayTitle}
             </button>
             <button
               onClick={handleRemove}
               aria-label="Remove"
-              className="-mr-1 -mt-1 shrink-0 rounded-full p-1 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-red-500"
+              className="-mr-1 -mt-1 shrink-0 rounded-full p-1 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-red-500"
             >
               ✕
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-400">
-            <span className="rounded-full bg-brand-950/50 px-2 py-0.5 font-medium text-brand-300">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500">
+            <span className="rounded-full bg-brand-100 px-2 py-0.5 font-medium text-brand-700">
               {title.media_type === 'series' ? 'TV' : 'Movie'}
             </span>
             {title.rated && (
-              <span className="rounded border border-white/10 px-1.5 py-0.5 font-medium text-neutral-300">
+              <span className="rounded border border-black/10 px-1.5 py-0.5 font-medium text-neutral-700">
                 {title.rated}
               </span>
             )}
@@ -219,7 +223,7 @@ export function TitleCard({ title }: { title: Title }) {
           </div>
 
           {title.genre && (
-            <p className="truncate text-xs text-neutral-400">
+            <p className="truncate text-xs text-neutral-500">
               {decodeEntities(title.genre)}
             </p>
           )}

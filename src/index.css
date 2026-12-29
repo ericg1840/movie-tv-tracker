@@ -1,13 +1,6 @@
 @import "tailwindcss";
 
 /*
- * Dark is the only theme now (matches the app's design reference), so make
- * `dark:` apply from the `.dark` class on <html> instead of the OS
- * prefers-color-scheme media query.
- */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/*
  * Brand palette, taken from the app icon: teal disc, navy field, coral accent.
  * brand-400 and accent-500 are the exact icon colors; the darker brand shades
  * exist so solid buttons keep white text legible on light backgrounds.
@@ -37,8 +30,21 @@
   --color-ink-950: #0b2f3f;
 }
 
+:root {
+  color-scheme: light;
+}
+
 body {
   margin: 0;
+  color: #1d1d1f;
+  /* Rounded system font where there is one (iPhone, Mac). */
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Off-white page with a pastel wash across the top. */
+  background:
+    linear-gradient(to bottom, transparent, #f6f6f9 26rem),
+    linear-gradient(100deg, #ffdcef, #fff0d6 35%, #dcfbe7 68%, #d6ecff) top / 100% 26rem no-repeat,
+    #f6f6f9;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* Stop iOS rubber-banding the whole page past its ends. */

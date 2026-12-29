@@ -91,7 +91,7 @@ export function ListTab({
   return (
     <div className="flex flex-col gap-3 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-neutral-100">
+        <h1 className="text-lg font-semibold text-neutral-900">
           {heading}
         </h1>
         <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ export function ListTab({
               disabled={rolling || checkingStream || items.length === 0}
               aria-label="Pick a movie I can stream right now"
               title="Pick a movie I can stream right now"
-              className="flex items-center gap-1.5 rounded-full bg-brand-950/50 px-3 py-1.5 text-xs font-medium text-brand-300 transition-colors hover:bg-brand-900/60 disabled:cursor-default disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-default disabled:opacity-40"
             >
               <Icon name="dice" className={`h-4 w-4 ${rolling || checkingStream ? 'animate-dice-roll' : ''}`} />
               {checkingStream ? 'Checking...' : 'Pick for me'}
@@ -110,21 +110,21 @@ export function ListTab({
           <button
             onClick={() => refresh()}
             aria-label="Refresh"
-            className="text-neutral-400 hover:text-brand-700"
+            className="text-neutral-500 hover:text-brand-700"
           >
             ↻
           </button>
         </div>
       </div>
 
-      {pickError && <p className="text-xs text-accent-400">{pickError}</p>}
+      {pickError && <p className="text-xs text-accent-700">{pickError}</p>}
 
       {baseItems.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <select
             value={sortIndex}
             onChange={(e) => setSortIndex(Number(e.target.value))}
-            className="rounded-full border border-white/5 bg-neutral-900 py-1.5 pl-3 pr-7 font-medium text-neutral-300 shadow-sm ring-1 ring-white/[0.02]"
+            className="rounded-full border border-black/5 bg-white py-1.5 pl-3 pr-7 font-medium text-neutral-700 shadow-sm ring-1 ring-black/[0.02]"
           >
             {sortOptions.map((opt, i) => (
               <option key={opt.label} value={i}>
@@ -147,7 +147,7 @@ export function ListTab({
                 className={`rounded-full px-3 py-1.5 font-medium ${
                   typeFilter === value
                     ? 'bg-brand-700 text-white'
-                    : 'bg-neutral-800 text-neutral-300'
+                    : 'bg-neutral-100 text-neutral-700'
                 }`}
               >
                 {label}
@@ -159,7 +159,7 @@ export function ListTab({
             <select
               value={genreFilter}
               onChange={(e) => setGenreFilter(e.target.value)}
-              className="rounded-full border border-white/5 bg-neutral-900 py-1.5 pl-3 pr-7 font-medium text-neutral-300 shadow-sm ring-1 ring-white/[0.02]"
+              className="rounded-full border border-black/5 bg-white py-1.5 pl-3 pr-7 font-medium text-neutral-700 shadow-sm ring-1 ring-black/[0.02]"
             >
               <option value="all">All genres</option>
               {genres.map((g) => (
