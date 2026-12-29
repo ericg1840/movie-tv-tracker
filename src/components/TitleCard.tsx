@@ -4,6 +4,7 @@ import { useTitles } from '../context/TitlesContext';
 import { useDetail } from '../context/DetailContext';
 import { decodeEntities } from '../lib/text';
 import { daysUntil, todayIso } from '../lib/dates';
+import { providerLogoUrl, type WatchProvider } from '../lib/tmdb';
 import { StatusActions } from './StatusActions';
 import { Icon } from './Icon';
 
@@ -14,7 +15,7 @@ const REMOVE_TRANSITION_MS = 180;
 const ACTION_WIDTH = 96;
 const AXIS_LOCK_THRESHOLD = 8;
 
-export function TitleCard({ title }: { title: Title }) {
+export function TitleCard({ title, services = [] }: { title: Title; services?: WatchProvider[] }) {
   const { remove, setStatus } = useTitles();
   const { openStored } = useDetail();
   const [removing, setRemoving] = useState(false);
@@ -228,8 +229,21 @@ export function TitleCard({ title }: { title: Title }) {
             </p>
           )}
 
-          <div className="mt-auto pt-1">
-            <StatusActions title={title} />
+          <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+            <StatusActions title={title} compact />
+            {services.length > 0 && (
+              <div className="flex gap-1">
+                {services.slice(0, 3).map((s) => (
+                  <img
+                    key={s.provider_id}
+                    src={providerLogoUrl(s.logo_path)}
+                    alt={`On ${s.provider_name}`}
+                    title={s.provider_name}
+                    className="h-6 w-6 rounded-md"
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -331,3 +331,20 @@ export async function getSeasonEpisodes(
     air_date: e.air_date || null,
   }));
 }
+
+/** The most popular streaming services in the region. */
+export async function getStreamingServices(): Promise<WatchProvider[]> {
+  const res = await fetch(
+    `${BASE_URL}/watch/providers/tv?api_key=${apiKey}&watch_region=${REGION}`,
+  );
+  if (!res.ok) throw new Error('Failed to load streaming services');
+  const data = await res.json();
+  const results: (WatchProvider & { display_priorities?: Record<string, number> })[] =
+    data.results ?? [];
+
+  const rank = (p: (typeof results)[number]) => p.display_priorities?.[REGION] ?? 999;
+  return results
+    .sort((a, b) => rank(a) - rank(b))
+    .filter((p) => !/with ads$|amazon channel|apple tv channel|roku premium/i.test(p.provider_name))
+    .slice(0, 24);
+}

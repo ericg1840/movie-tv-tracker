@@ -10,7 +10,9 @@ export type IconName =
   | 'chart'
   | 'sparkle'
   | 'eye'
-  | 'user';
+  | 'user'
+  | 'grid'
+  | 'rows';
 
 const PATHS: Record<IconName, ReactNode> = {
   search: (
@@ -64,6 +66,20 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <path d="M2.25 12S6 4.75 12 4.75 21.75 12 21.75 12 18 19.25 12 19.25 2.25 12 2.25 12Z" />
       <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  grid: (
+    <>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+    </>
+  ),
+  rows: (
+    <>
+      <rect x="3.5" y="4" width="17" height="7" rx="1.5" />
+      <rect x="3.5" y="13" width="17" height="7" rx="1.5" />
     </>
   ),
   user: (

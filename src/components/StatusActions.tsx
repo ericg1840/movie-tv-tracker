@@ -1,5 +1,6 @@
 import type { Title } from '../types';
 import { useTitles } from '../context/TitlesContext';
+import { useDetail } from '../context/DetailContext';
 import { formatDate, todayIso } from '../lib/dates';
 
 function RatingPicker({ title }: { title: Title }) {
@@ -30,8 +31,10 @@ function RatingPicker({ title }: { title: Title }) {
   );
 }
 
-export function StatusActions({ title }: { title: Title }) {
+/** `compact` is for list cards: one button, with the rest in the details view. */
+export function StatusActions({ title, compact = false }: { title: Title; compact?: boolean }) {
   const { setStatus } = useTitles();
+  const { openStored } = useDetail();
 
   if (title.released_on && title.released_on > todayIso()) {
     return (
@@ -50,12 +53,14 @@ export function StatusActions({ title }: { title: Title }) {
         >
           ▶ Start watching
         </button>
-        <button
-          onClick={() => setStatus(title.id, 'watched')}
-          className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100"
-        >
-          ✓ Mark watched
-        </button>
+        {!compact && (
+          <button
+            onClick={() => setStatus(title.id, 'watched')}
+            className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100"
+          >
+            ✓ Mark watched
+          </button>
+        )}
       </div>
     );
   }
@@ -73,6 +78,17 @@ export function StatusActions({ title }: { title: Title }) {
           ✓ Mark watched
         </button>
       </div>
+    );
+  }
+
+  if (compact) {
+    return (
+      <button
+        onClick={() => openStored(title)}
+        className="rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-700"
+      >
+        {title.my_rating ? `⭐ My rating: ${title.my_rating}/10` : '☆ Rate it'}
+      </button>
     );
   }
 
